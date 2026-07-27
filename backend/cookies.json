@@ -1,0 +1,12 @@
+[
+  {
+    "name": "ASP.NET_SessionId",
+    "value": "smocqpn4e5hnelgfny5vu4bs",
+    "domain": "auth.gln.com",
+    "path": "/",
+    "expires": -1,
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": "None"
+  }
+]

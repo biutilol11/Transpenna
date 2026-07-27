@@ -1,0 +1,49 @@
+const express = require("express");
+const axios = require("axios");
+const cors = require("cors");
+const path = require("path");
+
+const app = express();
+app.use(express.json());
+app.use(cors());
+
+// ESSA LINHA É A CHAVE: Ela diz ao servidor para entregar o seu HTML/CSS/JS
+app.use(express.static(__dirname)); 
+
+const PORT = process.env.PORT || 3000;
+
+app.post("/plano", async (req, res) => {
+    const { planos } = req.body;
+    try {
+        const loginRes = await axios.post("https://api.greenmile.com/gma/login", {
+            username: "SEU_USUARIO",
+            password: "SUA_SENHA"
+        } );
+        const token = loginRes.data.token;
+
+        const promessas = planos.map(async (plano) => {
+            try {
+                const rotaRes = await axios.get(`https://api.greenmile.com/gma/routes?key=${plano}`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                } );
+                const d = rotaRes.data[0];
+                return d ? {
+                    plano, motorista: d.driver?.name || "N/A", veiculo: d.vehicle?.description || "N/A",
+                    status: d.status, percentual: Math.round(d.progress?.percentage || 0),
+                    entregues: d.progress?.completedStops || 0, totalParadas: d.progress?.totalStops || 0,
+                    peso: d.totalWeight || 0, cubagem: d.totalVolume || 0
+                } : { plano, status: "NÃO ENCONTRADO" };
+            } catch { return { plano, status: "ERRO" }; }
+        });
+
+        const resultados = await Promise.all(promessas);
+        res.json({ resultados });
+    } catch (err) { res.status(500).json({ erro: "Erro GreenMile" }); }
+});
+
+// Rota para abrir o site principal
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
+
+app.listen(PORT, () => console.log(`Servidor rodando em: http://localhost:${PORT}` ));

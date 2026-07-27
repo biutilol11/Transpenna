@@ -1,0 +1,21 @@
+{
+  "url": "https://3coracoes.greenmile.com/RouteView/Summary?criteria=%7B%22filters%22:%5B%22id%22,%22route.key%22,%22route.date%22,%22route.driverAssignments.*%22,%22route.driverAssignments.driver.id%22,%22route.driverAssignments.driver.name%22,%22primaryAssignments.equipment.id%22,%22primaryAssignments.equipment.key%22,%22route.destination.id%22,%22route.destination.description%22,%22route.status%22,%22route.actualDeparture%22,%22route.actualArrival%22,%22route.actualStart%22,%22route.plannedComplete%22,%22route.projectedComplete%22,%22route.actualSize2%22,%22route.actualSize1%22,%22route.actualDistance%22,%22totalOpenEventLogs%22,%22route.actualComplete%22,%22route.id%22,%22route.totalStops%22,%22route.canceledStops%22,%22route.redeliveredStops%22,%22route.actualDepartures%22,%22route.organization.description%22,%22routePercentage%22,%22stopView%22,%22route.undeliveredStops%22,%22totalStopsInProgress%22,%22route.driverAssignments.driver.id%22,%22route.driverAssignments.driver.key%22%5D,%22firstResult%22:0,%22maxResults%22:51%7D",
+  "method": "POST",
+  "headers": {
+    "greenmile-build": "1935216",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "cache-control": "no-cache",
+    "referer": "https://3coracoes.greenmile.com/",
+    "pragma": "no-cache",
+    "greenmile-module": "LIVE",
+    "sec-ch-ua": "\"Chromium\";v=\"149\", \"Not)A;Brand\";v=\"24\"",
+    "sec-ch-ua-mobile": "?0",
+    "baggage": "sentry-environment=production,sentry-release=LTS-26.05.02,sentry-public_key=718b8b853e11bd714cbab8fca8a28f54,sentry-trace_id=c807b96f84be4f168333cd0853963251,sentry-org_id=4507805653270528,sentry-sampled=false,sentry-sample_rand=0.14410411911390542,sentry-sample_rate=0.1",
+    "sentry-trace": "c807b96f84be4f168333cd0853963251-9cde03dbd419295c-0",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "accept": "application/json, text/plain, */*",
+    "content-type": "application/json;charset=UTF-8",
+    "greenmile-version": "26.0519"
+  },
+  "body": "{\"sort\":[{\"attr\":\"route.date\",\"type\":\"DESC\"}],\"criteriaChain\":[{\"and\":[{\"matchMode\":\"EXACT\",\"attr\":\"route.key\",\"eq\":\"6103208111\"},{\"gte\":\"2026-07-01\",\"attr\":\"route.date\"},{\"lte\":\"2026-07-22\",\"attr\":\"route.date\"}]}]}"
+}

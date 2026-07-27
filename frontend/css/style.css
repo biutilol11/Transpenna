@@ -1,0 +1,165 @@
+body{
+
+    background:#eef2f7;
+
+    font-family:Segoe UI,Arial,sans-serif;
+
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+
+    background:#003366;
+
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+.dashboard-card{
+
+    border:none;
+
+    border-radius:14px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+
+    transition:.25s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.dashboard-card small{
+
+    color:#777;
+
+    font-size:15px;
+
+}
+
+.dashboard-card h2{
+
+    font-size:38px;
+
+    font-weight:bold;
+
+    margin-top:8px;
+
+}
+
+/* ==========================
+   TEXTAREA
+========================== */
+
+textarea{
+
+    resize:none;
+
+    font-size:15px;
+
+}
+
+/* ==========================
+   BOTÃO
+========================== */
+
+#btnPesquisar{
+
+    min-width:180px;
+
+}
+
+/* ==========================
+   TABELA
+========================== */
+
+.table{
+
+    margin:0;
+
+}
+
+.table thead{
+
+    background:#003366;
+
+    color:white;
+
+}
+
+.table thead th{
+
+    white-space:nowrap;
+
+}
+
+.table tbody tr:hover{
+
+    background:#f3f8ff;
+
+}
+
+/* ==========================
+   PROGRESS BAR
+========================== */
+
+.progress{
+
+    height:22px;
+
+    border-radius:20px;
+
+}
+
+.progress-bar{
+
+    font-weight:bold;
+
+}
+
+/* ==========================
+   BADGES
+========================== */
+
+.badge{
+
+    font-size:13px;
+
+    padding:7px 10px;
+
+}
+
+/* ==========================
+   SPINNER
+========================== */
+
+.spinner-border{
+
+    width:18px;
+
+    height:18px;
+
+}
+
+/* ==========================
+   RESPONSIVO
+========================== */
+
+@media(max-width:900px){
+
+.dashboard-card h2{
+
+    font-size:28px;
+
+}
+
+}
